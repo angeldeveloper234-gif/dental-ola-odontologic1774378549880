@@ -32,6 +32,11 @@ export interface Config {
             ego: string;
             hook: string;
         };
+        roadmap: Array<{
+            step: string;
+            title: string;
+            desc: string;
+        }>;
         pricing: {
             basic: string;
             comprehensive: string;
@@ -84,7 +89,24 @@ export const config: Config = {
             basic: "Consulta General",
             comprehensive: "Tratamientos Especializados",
             retainer: "Planes Familiares"
-        }
+        },
+        roadmap: [
+            {
+                step: "01",
+                title: "Diagnóstico Digital",
+                desc: "Escaneo 3D y radiografía digital para una evaluación precisa sin molestias."
+            },
+            {
+                step: "02",
+                title: "Plan Personalizado",
+                desc: "Diseñamos tu nueva sonrisa digitalmente antes de tocar un solo diente."
+            },
+            {
+                step: "03",
+                title: "Resolución Clínica",
+                desc: "Tratamientos indoloros con tecnología láser y materiales de alta gama."
+            }
+        ]
     },
     services: [
         {

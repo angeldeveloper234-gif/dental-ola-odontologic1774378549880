@@ -23,7 +23,7 @@ export function Roadmap() {
                     {/* Connecting Line (Desktop) */}
                     <div className="hidden lg:block absolute top-[2.75rem] left-[4rem] right-[4rem] h-[1px] bg-navy/5 -z-10" />
 
-                    {roadmap.map((item, index) => (
+                    {roadmap.map((item: { step: string; title: string; desc: string }, index: number) => (
                         <motion.div
                             key={index}
                             initial={{ opacity: 0, y: 30 }}
