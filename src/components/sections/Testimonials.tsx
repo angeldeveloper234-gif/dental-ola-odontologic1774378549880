@@ -1,40 +1,50 @@
 import { motion } from "framer-motion";
-import { Star, Quote } from "lucide-react";
+import { Star } from "lucide-react";
 import { config } from "@/config";
 
 export function Testimonials() {
     const { testimonials } = config;
 
     return (
-        <section className="py-24 bg-slate-50">
+        <section className="py-32 bg-ivory">
             <div className="container mx-auto px-6">
-                <div className="text-center mb-16">
-                    <h2 className="text-4xl font-display font-bold text-slate-900">
-                        Historias de <span className="text-primary">Éxito</span>
+                <div className="text-center mb-24">
+                    <span className="text-peach font-bold tracking-[0.2em] uppercase text-xs mb-4 block">
+                        Testimonios
+                    </span>
+                    <h2 className="text-4xl md:text-5xl font-serif text-navy leading-tight">
+                        Historias de <span className="italic text-navy/70">Éxito</span>
                     </h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {testimonials.map((item: any, i: number) => (
+                <div className="grid md:grid-cols-3 gap-8">
+                    {testimonials.map((item, i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: i * 0.1 }}
-                            className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 relative"
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true, margin: "-50px" }}
+                            transition={{ duration: 0.8, delay: i * 0.1 }}
+                            className="bg-white p-10 md:p-12 rounded-[2.5rem] relative group hover:shadow-2xl hover:shadow-navy/5 transition-all duration-500 border border-white/50"
                         >
-                            <Quote className="absolute top-6 right-6 text-slate-100 w-10 h-10" fill="currentColor" />
-                            <div className="flex gap-1 mb-4">
+                            <div className="flex gap-1 mb-10">
                                 {[...Array(5)].map((_, idx) => (
-                                    <Star key={idx} size={16} className="fill-yellow-400 text-yellow-400" />
+                                    <Star key={idx} size={14} className="fill-navy text-navy" />
                                 ))}
                             </div>
-                            <p className="text-slate-600 mb-6 relative z-10">
+                            
+                            <p className="text-xl md:text-2xl text-navy font-serif leading-relaxed mb-10 relative z-10 italic">
                                 "{item.text}"
                             </p>
-                            <div>
-                                <p className="font-bold text-slate-900">{item.name}</p>
-                                <p className="text-xs text-primary uppercase font-bold tracking-wider">{item.role}</p>
+                            
+                            <div className="pt-8 border-t border-navy/10 flex items-center justify-between">
+                                <div>
+                                    <p className="font-bold text-navy font-sans text-sm mb-1">{item.name}</p>
+                                    <p className="text-[10px] text-dark/50 font-bold uppercase tracking-widest">{item.role}</p>
+                                </div>
+                                <div className="w-10 h-10 rounded-full bg-softblue flex items-center justify-center text-navy font-serif font-bold italic shadow-sm transition-colors duration-500 group-hover:bg-peach group-hover:text-navy">
+                                    {item.name.charAt(0)}
+                                </div>
                             </div>
                         </motion.div>
                     ))}

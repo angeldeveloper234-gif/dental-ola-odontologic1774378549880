@@ -3,12 +3,12 @@ import { Home } from "./pages/Home";
 import { About } from "./pages/About";
 import { Services } from "./pages/Services";
 import { Contact } from "./pages/Contact";
+import { Admin } from "./pages/Admin";
 import { UserProvider } from "@/context/UserContext";
 
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { WhatsAppWidget } from "@/components/ui/WhatsAppWidget";
-import { MobileConversionBar } from "@/components/ui/MobileConversionBar";
 
 function App() {
     return (
@@ -21,10 +21,10 @@ function App() {
                         <Route path="/about" element={<About />} />
                         <Route path="/services" element={<Services />} />
                         <Route path="/contact" element={<Contact />} />
+                        <Route path="/admin" element={<Admin />} />
                     </Routes>
                     <Footer />
                     <WhatsAppWidget />
-                    <MobileConversionBar />
                 </div>
             </Router>
         </UserProvider>
